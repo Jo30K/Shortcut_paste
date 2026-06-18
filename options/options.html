@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>快捷粘贴 - 设置</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <header class="header">
+      <h1>快捷粘贴</h1>
+      <p class="subtitle">为每条内容设置快捷键，在网页输入框获得焦点时按下即可插入</p>
+    </header>
+
+    <main>
+      <section class="panel">
+        <h2 class="panel-title">全局功能</h2>
+        <label class="field">
+          <span class="label">一键清空快捷键</span>
+          <button type="button" id="clear-shortcut-btn" class="shortcut-btn input" data-recording="false">
+            点击后按下组合键…
+          </button>
+          <span class="hint">在输入框聚焦时按下，清空当前输入框内容</span>
+        </label>
+      </section>
+
+      <section class="panel">
+        <h2 class="panel-title">预设条目</h2>
+        <div id="snippet-list" class="snippet-list"></div>
+        <button type="button" id="btn-add" class="btn btn-secondary">+ 添加一条</button>
+      </section>
+
+      <section class="panel">
+        <h2 class="panel-title">备份与恢复</h2>
+        <p class="panel-desc">导出为 JSON 文件保存；导入时可替换或合并到现有配置</p>
+        <div class="backup-actions">
+          <button type="button" id="btn-export" class="btn btn-outline">导出备份</button>
+          <button type="button" id="btn-import-replace" class="btn btn-outline">导入并替换</button>
+          <button type="button" id="btn-import-merge" class="btn btn-outline">导入并合并</button>
+        </div>
+        <input type="file" id="import-file" accept=".json,application/json" hidden />
+      </section>
+    </main>
+
+    <footer class="footer">
+      <button type="button" id="btn-save" class="btn btn-primary">保存</button>
+      <span id="status" class="status" aria-live="polite"></span>
+    </footer>
+
+    <template id="snippet-template">
+      <article class="snippet-card" data-id="">
+        <div class="snippet-header">
+          <input type="text" class="input name" placeholder="名称（如：公司邮箱）" />
+          <button type="button" class="btn-icon btn-delete" title="删除">×</button>
+        </div>
+        <label class="field">
+          <span class="label">内容</span>
+          <textarea class="input content" rows="3" placeholder="要粘贴的文本"></textarea>
+        </label>
+        <label class="field">
+          <span class="label">快捷键</span>
+          <button type="button" class="shortcut-btn input" data-recording="false">
+            点击后按下组合键…
+          </button>
+          <span class="hint">建议含 Ctrl / Alt，避免与浏览器默认快捷键冲突</span>
+        </label>
+      </article>
+    </template>
+
+    <script type="module" src="options.js"></script>
+  </body>
+</html>
