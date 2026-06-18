@@ -16,7 +16,7 @@
 1. 打开 `chrome://extensions` 或 `edge://extensions`
 2. 开启「开发者模式」
 3. 点击「加载已解压的扩展程序」
-4. 选择本项目文件夹 `Quick Tools`
+4. 选择本项目文件夹 `XXXX`
 
 首次安装会自动打开设置页。
 
@@ -77,7 +77,7 @@ In the input box, text field, or editable area of any webpage, use **custom shor
 1. Open `chrome://extensions` or `edge://extensions`
 2. Enable "Developer Mode"
 3. Click on "Load Unzipped Extension"
-4. Select the project folder `Quick Tools`
+4. Select the project folder `XXXXX`
 The settings page will automatically open upon first installation.
 ## Usage
 1. Configure the **One-click Clear** shortcut key (default: `Ctrl+Alt+0`) and preset entries on the settings page
