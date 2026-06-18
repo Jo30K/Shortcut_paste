@@ -58,3 +58,53 @@ options/               # 设置页（管理条目）
 popup/                 # 扩展图标弹窗
 shared/                # 共用逻辑
 ```
+
+
+------------------------------------------------------------------------------------------------------------------------------------------
+
+
+
+# Quick Paste (Browser Extension)
+In the input box, text field, or editable area of any webpage, use **custom shortcut keys** to insert preset text with one keystroke.
+## Function
+- Multiple presets: Customizable name, content, and shortcut keys
+- **One-click Clear**: Customizable shortcut key to clear the currently focused input box
+- Shortcut key recording: Click the shortcut key box on the settings page and press the key combination
+- Automatic insertion: When the cursor is within the input box, pressing the shortcut key will directly insert the content (without using the clipboard for pasting)
+- **Backup / Restore**: Export JSON backups; supports importing and either replacing or merging
+- Pop-up shortcut: Click the extension icon to copy to the clipboard
+## Installation (Chrome / Edge)
+1. Open `chrome://extensions` or `edge://extensions`
+2. Enable "Developer Mode"
+3. Click on "Load Unzipped Extension"
+4. Select the project folder `Quick Tools`
+The settings page will automatically open upon first installation.
+## Usage
+1. Configure the **One-click Clear** shortcut key (default: `Ctrl+Alt+0`) and preset entries on the settings page
+2. Fill in **contents** and set **shortcut keys** (it is recommended to use `Ctrl+Alt+Number` to reduce conflicts with the browser)
+3. Click **Save**
+4. Open the target webpage and click into the input box with the mouse to fill in
+5. Press the corresponding shortcut key to insert content, or press the clear shortcut key to clear the input box
+### Backup
+- **Export Backup**: Download a JSON file containing all entries and settings
+- **Import and Replace**: Completely overwrite the current configuration with the backup
+- **Import and Merge**: Keep existing entries, update with the same id, and append new entries
+## Description
+- After modifying the settings, be sure to click **Save**, and then click **Reload** for the extension in `chrome://extensions`. After that, **refresh the target webpage**
+- The input box must first gain focus (with the cursor inside); if it is not focused, a prompt will appear saying "Please click the input box to be filled in first"
+- Some websites use special editors. If you cannot insert content, you can use the pop-up "copy" and paste it manually
+- The shortcut keys only work on regular web pages; they are not functional on browser internal pages such as `chrome://`
+## Troubleshooting
+| Phenomenon | Treatment |
+|------|------|
+| No response at all | Expand → Reload; Refresh the page; Confirm that it has been saved on the settings page |
+| Prompt: "Please click the input box first" | Click the input box with the mouse and then press the shortcut key |
+| Prompt is displayed but the text is not entered | This may be due to complex pages like React. First, use the pop-up to "copy", then press Ctrl+V |
+## Project Structure
+```
+manifest.json          # Extension configuration
+content/content.js     # Listen to shortcut keys and insert text
+options/               # Settings page (admin entry)
+popup/                 # Extension icon pop-up
+shared/                # Shared logic
+```
